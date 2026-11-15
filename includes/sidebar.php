@@ -1,171 +1,145 @@
-
-<?php
-$usuario = $_SESSION['usuario'] ?? 'A';
-$nombreUsuario = $_SESSION['nombre'] ?? $usuario;
-$rolUsuario = $_SESSION['rol'] ?? 'ADMINISTRADOR';
-
-// Identificar automáticamente la página seleccionada
-$paginaActual = basename($_GET['destino'] ?? 'dashboard.php');
-?>
-
 <div class="sidebar">
 
-    <!-- LOGO -->
-    <div class="sidebar-brand">
-        <img src="../img/logo1.png" class="logo" alt="SOFT-FIT">
-    </div>
+    <img src="../img/logo1.png"
+     class="logo">
 
-    <!-- PERFIL DEL ADMINISTRADOR -->
-    <div class="sidebar-user">
+<div class="sidebar-user">
 
-        <div class="avatar-admin">
-            <?php echo strtoupper(substr($usuario, 0, 1)); ?>
-        </div>
+    <div class="avatar-admin">
 
-        <h3>
-            <?php echo htmlspecialchars($nombreUsuario); ?>
-        </h3>
-
-        <span class="badge-admin">
-            <?php echo htmlspecialchars(strtoupper($rolUsuario)); ?>
-        </span>
-
-        <div class="user-status">
-            <span class="status-dot"></span>
-            En línea
-        </div>
+        <?php echo strtoupper(substr($_SESSION['usuario'],0,1)); ?>
 
     </div>
 
-    <!-- MENÚ -->
-    <div class="sidebar-menu-container">
+   <h3>
+  <?php echo $_SESSION['nombre'] ?? $_SESSION['usuario']; ?>
+</h3>
 
-        <p class="menu-heading">MENÚ PRINCIPAL</p>
+    <span class="badge-admin">
 
-        <ul class="menu">
+        <?php echo strtoupper($_SESSION['rol']); ?>
 
-            <li>
-                <a href="../loader.php?destino=pages/dashboard.php"
-                   class="<?php echo $paginaActual == 'dashboard.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
+    </span>
+<br>
+    <small class="user-status">
 
-            <li>
-                <a href="../loader.php?destino=pages/clientes.php"
-                   class="<?php echo $paginaActual == 'clientes.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-users"></i>
-                    <span>Clientes</span>
-                </a>
-            </li>
+        ● En línea
 
-            <li>
-                <a href="../loader.php?destino=pages/membresias.php"
-                   class="<?php echo $paginaActual == 'membresias.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-id-card"></i>
-                    <span>Membresías</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/asignar_membresia.php"
-                   class="<?php echo $paginaActual == 'asignar_membresia.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-user-check"></i>
-                    <span>Asignar Membresía</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/progreso.php"
-                   class="<?php echo $paginaActual == 'progreso.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <span>Progreso</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/checkin.php"
-                   class="<?php echo $paginaActual == 'checkin.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-door-open"></i>
-                    <span>Check-In</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/productos.php"
-                   class="<?php echo $paginaActual == 'productos.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-bottle-water"></i>
-                    <span>Productos</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/inventario.php"
-                   class="<?php echo $paginaActual == 'inventario.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-boxes-stacked"></i>
-                    <span>Inventario</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/pos.php"
-                   class="<?php echo $paginaActual == 'pos.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-cash-register"></i>
-                    <span>POS</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/caja_control.php"
-                   class="<?php echo $paginaActual == 'caja_control.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-sack-dollar"></i>
-                    <span>Caja</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/ventas.php"
-                   class="<?php echo $paginaActual == 'ventas.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span>Ventas</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/reportes.php"
-                   class="<?php echo $paginaActual == 'reportes.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-chart-column"></i>
-                    <span>Reportes</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="../loader.php?destino=pages/ajustes.php"
-                   class="<?php echo $paginaActual == 'ajustes.php' ? 'active' : ''; ?>">
-                    <i class="fa-solid fa-gear"></i>
-                    <span>Ajustes</span>
-                </a>
-            </li>
-
-            <li class="menu-logout">
-                <a href="#" onclick="confirmLogout(); return false;">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                    <span>Cerrar sesión</span>
-                </a>
-            </li>
-
-        </ul>
-
-    </div>
+    </small>
 
 </div>
 
+    <ul class="menu">
+
+<li>
+
+<a href="../loader.php?destino=pages/dashboard.php">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+<a href="../loader.php?destino=pages/clientes.php">
+<i class="fa-solid fa-users"></i>
+ Clientes
+</a>
+</li>
+
+<li>
+<a href="../loader.php?destino=pages/membresias.php">
+<i class="fa-solid fa-id-card"></i>
+ Membresías
+</a>
+</li>
+
+<li>
+<a href="../loader.php?destino=pages/asignar_membresia.php">
+<i class="fa-solid fa-user-check"></i>
+Asignar Membresía
+</a>
+</li>
+
+
+<li>
+<a href="../loader.php?destino=pages/progreso.php">
+<i class="fa-solid fa-chart-line"></i>
+Progreso
+</a>
+</li>
+
+<li>
+<a href="../loader.php?destino=pages/checkin.php">
+<i class="fa-solid fa-door-open"></i>
+Check-In
+</a>
+</li>
+
+<li>
+<a href="../loader.php?destino=pages/productos.php">
+<i class="fa-solid fa-bottle-water"></i>
+Productos
+</a>
+</li>
+
+<li>
+<a href="../loader.php?destino=pages/inventario.php">
+<i class="fa-solid fa-boxes-stacked"></i>
+Inventario
+</a>
+</li>
+
+<li>
+<a href="../loader.php?destino=pages/pos.php">
+<i class="fa-solid fa-cash-register"></i>
+POS
+</a>
+</li>
+<li>
+<a href="../loader.php?destino=pages/caja_control.php">
+<i class="fa-solid fa-sack-dollar"></i>
+Caja
+</a>
+</li>
+<li>
+<a href="../loader.php?destino=pages/ventas.php">
+<i class="fa-solid fa-cart-shopping"></i>
+Ventas
+</a>
+</li>
+
+<li>
+<a href="../loader.php?destino=pages/reportes.php">
+<i class="fa-solid fa-chart-column"></i>
+Reportes
+</a>
+</li>
+
+<li>
+<a href="../loader.php?destino=pages/ajustes.php">
+<i class="fa-solid fa-gear"></i>
+Ajustes
+</a>
+</li>
+
+<li>
+<a href="#" onclick="confirmLogout()">
+   
+<i class="fa-solid fa-right-from-bracket"></i>
+Cerrar sesión
+</a>
+</li>
+</ul>
+
+</div>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
 function confirmLogout() {
-
     Swal.fire({
         title: "¿Cerrar sesión?",
         text: "Tu sesión se cerrará y tendrás que iniciar sesión nuevamente.",
@@ -174,16 +148,11 @@ function confirmLogout() {
         confirmButtonColor: "#e74c3c",
         cancelButtonColor: "#6c757d",
         confirmButtonText: "Sí, salir",
-        cancelButtonText: "Cancelar",
-        background: "#11101A",
-        color: "#FFFFFF"
+        cancelButtonText: "Cancelar"
     }).then((result) => {
-
         if (result.isConfirmed) {
             window.location.href = "/logout.php";
         }
-
     });
-
 }
 </script>
