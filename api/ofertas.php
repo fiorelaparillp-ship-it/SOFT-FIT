@@ -7,9 +7,12 @@ header('Content-Type: application/json; charset=utf-8');
 /** @var mysqli $conexion */
 include("../includes/conexion.php");
 
+// Carpeta (dentro de SoftFit) donde se guardan las imágenes de las ofertas
+$BASE_IMG = 'https://soft-fit.onrender.com/img/ofertas/';
+
 try {
     $res = mysqli_query($conexion,
-        "SELECT id, titulo, descripcion, fecha_fin
+        "SELECT id, titulo, descripcion, fecha_fin, imagen
          FROM ofertas
          WHERE activa = 1 AND (fecha_fin IS NULL OR fecha_fin >= CURDATE())
          ORDER BY id DESC
@@ -21,6 +24,11 @@ try {
 
     $ofertas = [];
     while ($fila = mysqli_fetch_assoc($res)) {
+        $img = trim((string)($fila['imagen'] ?? ''));
+        if ($img !== '' && !preg_match('#^https?://#i', $img)) {
+            $img = $BASE_IMG . rawurlencode($img);   // solo el nombre del archivo -> URL completa
+        }
+        $fila['imagen'] = $img;
         $ofertas[] = $fila;
     }
 
